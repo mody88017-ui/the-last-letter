@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080c">
+    <meta name="description" content="A private letter waiting to be opened.">
+    <title>THE LAST LETTER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="grain"></div>
+
+    <canvas id="rainCanvas"></canvas>
+
+    <main class="app">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-symbol">✦</span>
+                <span>THE LAST LETTER</span>
+            </div>
+
+            <button class="sound-button" id="soundButton" type="button">
+                <span id="soundIcon">♫</span>
+                <span id="soundLabel">صوت المطر</span>
+            </button>
+        </header>
+
+        <!-- INTRO -->
+
+        <section class="intro screen" id="introScreen">
+
+            <div class="eyebrow">
+                <span></span>
+                A MESSAGE NEVER SENT
+                <span></span>
+            </div>
+
+            <h1>هناك رسالة<br><span>تنتظر أن تُقرأ...</span></h1>
+
+            <p class="intro-description">
+                ربما لم يكن الوقت مناسبًا من قبل.
+            </p>
+
+            <div class="envelope-scene" id="envelopeScene">
+
+                <div class="envelope-shadow"></div>
+
+                <div class="envelope-wrapper" id="envelopeWrapper">
+
+                    <div class="letter-preview">
+                        <div class="preview-inner">
+                            <span>PRIVATE LETTER</span>
+                            <div class="preview-line"></div>
+                            <p>إلى من يهمه الأمر...</p>
+                        </div>
+                    </div>
+
+                    <div class="envelope">
+
+                        <div class="env-back"></div>
+
+                        <div class="env-pocket-left"></div>
+                        <div class="env-pocket-right"></div>
+                        <div class="env-pocket-bottom"></div>
+
+                        <div class="env-flap"></div>
+
+                        <div class="wax-seal">
+                            <span>✦</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button class="primary-button" id="openButton" type="button">
+                <span>افتح الظرف</span>
+                <span class="button-arrow">←</span>
+            </button>
+
+            <p class="hint">اضغط على الظرف أو الزر لبدء التجربة</p>
+
+        </section>
+
+
+        <!-- PASSWORD -->
+
+        <section class="password-screen screen hidden" id="passwordScreen">
+
+            <div class="password-icon">
+                <span>⌑</span>
+            </div>
+
+            <div class="eyebrow">ONE LAST STEP</div>
+
+            <h2>قبل أن تقرأ...</h2>
+
+            <p class="password-description">
+                هناك كلمة واحدة تفصل بينك وبين هذه الرسالة.
+            </p>
+
+            <form id="passwordForm">
+
+                <label for="passwordInput">كلمة المرور</label>
+
+                <div class="password-input-wrap">
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="اكتب كلمة المرور هنا"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="eye-button"
+                        aria-label="إظهار كلمة المرور"
+                    >◉</button>
+                </div>
+
+                <p class="error-message" id="errorMessage">
+                    كلمة المرور غير صحيحة، حاول مرة أخرى.
+                </p>
+
+                <button class="primary-button submit-button" type="submit">
+                    <span>فتح الرسالة</span>
+                    <span class="button-arrow">←</span>
+                </button>
+
+            </form>
+
+            <button class="back-button" id="backButton" type="button">
+                العودة إلى الظرف
+            </button>
+
+        </section>
+
+
+        <!-- MESSAGE -->
+
+        <section class="message-screen screen hidden" id="messageScreen">
+
+            <div class="message-heading">
+                <div class="eyebrow">A LETTER FROM THE HEART</div>
+                <h2>رسالة إليك</h2>
+            </div>
+
+            <div class="paper-container" id="paperContainer">
+
+                <div class="paper">
+
+                    <div class="paper-decoration top-decoration"></div>
+
+                    <div class="paper-content">
+
+                        <div class="paper-top">
+                            <span>PRIVATE LETTER</span>
+                            <span>✦</span>
+                        </div>
+
+                        <h3 id="messageTitle"></h3>
+
+                        <div class="paper-divider">
+                            <span>✦</span>
+                        </div>
+
+                        <p id="messageText"></p>
+
+                        <div class="paper-signature" id="messageSignature"></div>
+
+                        <div class="paper-bottom">
+                            <span>END OF LETTER</span>
+                            <span>✦</span>
+                        </div>
+
+                    </div>
+
+                    <div class="paper-decoration bottom-decoration"></div>
+
+                </div>
+
+            </div>
+
+            <p class="message-footer">
+                SOME WORDS ARE NEVER FORGOTTEN
+            </p>
+
+            <button class="replay-button" id="replayButton" type="button">
+                العودة إلى البداية
+            </button>
+
+        </section>
+
+
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <p>MADE OF MEMORIES & SILENCE</p>
+            <span>THE LAST LETTER · 2026</span>
+        </footer>
+
+    </main>
+
+    <div class="transition-overlay" id="transitionOverlay"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
